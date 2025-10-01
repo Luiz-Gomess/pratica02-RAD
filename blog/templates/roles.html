@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if role == 'admin' %}
+        <h1>Bem-vindo, Administrador!</h1>
+    {% elif role == 'user' %}
+        <h1>Bem-vindo, Usuario!</h1>
+    {% else %}
+        <h1>Bem-vindo, Visitante!</h1>
+    {% endif %}
+</body>
+</html>
