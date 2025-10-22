@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadastrar Autor</title>
+  </head>
+  <body>
+    <h1>Cadastrar Autor</h1>
+    <form method="post">
+      {{ form.non_field_errors }}
+      <div>
+        {{ form.nome.label_tag }}<br/>
+        {{ form.nome }}<br/>
+        {{ form.nome.errors }}
+      </div>
+      <button type="submit">Salvar</button>
+    </form>
+  </body>
+</html>

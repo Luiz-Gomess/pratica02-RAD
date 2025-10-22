@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lista de Publicações</title>
+  </head>
+  <body>
+    <h1>Publicações</h1>
+
+    {% if publicacoes %}
+      <ul>
+        {% for pub in publicacoes %}
+          <li>
+            <strong>Publicação {{ forloop.counter }}:</strong>
+            <div>
+              <em>Livro(s):</em>
+              {% if pub.livro_id.all %}
+                <ul>
+                  {% for livro in pub.livro_id.all %}
+                    <li>{{ livro.titulo }} (ISBN: {{ livro.isbn }})</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span>- nenhum livro -</span>
+              {% endif %}
+            </div>
+
+            <div>
+              <em>Autor(es):</em>
+              {% if pub.autor_id.all %}
+                <ul>
+                  {% for autor in pub.autor_id.all %}
+                    <li>{{ autor.nome }}</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span>- nenhum autor -</span>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Nenhuma publicação cadastrada.</p>
+    {% endif %}
+
+    <p><a href="{% url 'livraria:publica_create' %}">Criar nova associação</a></p>
+  </body>
+</html>
+

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>Associar Livro e Autor</title>
+  </head>
+  <body>
+    <h1>Associar Livro e Autor</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <div>
+        <h2>{{ form.livro_id.label }}</h2>
+        {{ form.livro_id.errors }}
+        {{ form.livro_id }}
+      </div>
+
+      <div>
+        <h2>{{ form.autor_id.label }}</h2>
+        {{ form.autor_id.errors }}
+        {{ form.autor_id }}
+      </div>
+
+      <button type="submit">Salvar</button>
+    </form>
+  </body>
+</html>

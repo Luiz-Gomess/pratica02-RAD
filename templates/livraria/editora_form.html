@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadastrar Editora</title>
+  </head>
+  <body>
+    <h1>Cadastrar Editora</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div>
+        {{ form.nome.label_tag }}<br/>
+        {{ form.nome }}<br/>
+        {{ form.nome.errors }}
+      </div>
+      <button type="submit">Salvar</button>
+    </form>
+  </body>
+</html>
