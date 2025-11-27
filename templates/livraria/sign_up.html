@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Sign Up</title>
+</head>
+<body>
+    <h1>Cadastre-se</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <p>
+            {{ form.username.label_tag }}<br>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </p>
+        <p>
+            {{ form.email.label_tag }}<br>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </p>
+        <p>
+            {{ form.password1.label_tag }}<br>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+        </p>
+        <p>
+            {{ form.password2.label_tag }}<br>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </p>
+        <button type="submit">Registrar</button>
+    </form>
+    <p>Já tem conta? <a href="{% url 'livraria:login' %}">Entrar</a></p>
+</body>
+</html>

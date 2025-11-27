@@ -12,4 +12,7 @@ urlpatterns = [
     path("editora/listar/", views.editora_list, name="editora_list"),
     path("publica/novo/", views.publica_create, name="publica_create"),
     path("publica/listar/", views.publica_list, name="publica_list"),
+    path("signup/", views.sign_up, name="signup"),
+    path("login/", views.login_view, name="login"),
+    path("logout/", views.logout_view, name="logout"),
 ]
